@@ -206,7 +206,9 @@ class _TopBar extends StatelessWidget {
         ),
         const Spacer(),
         Text(
-          TurkishText.upper(language.title),
+          language.isTurkish
+              ? TurkishText.upper(language.title)
+              : language.title.toUpperCase(),
           style: AppType.label(
             10,
             color: Colors.white.withOpacity(.45),
