@@ -96,7 +96,7 @@ class AboutScreen extends StatelessWidget {
                                           style: AppType.display(27, color: Colors.white, height: 1),
                                         ),
                                         Text(
-                                          'Sürüm 1.0.0 · Çevrimdışı sözlük',
+                                          'Sürüm 1.1.0 · Çevrimdışı sözlük',
                                           style: AppType.body(
                                             11,
                                             color: Colors.white.withOpacity(.65),
@@ -173,6 +173,7 @@ class AboutScreen extends StatelessWidget {
                             children: const [
                               _Bullet('Kelime seçimi: New General Service List 1.2 (CC BY-SA 4.0).'),
                               _Bullet('Türkçe karşılıklar ve IPA: English Wiktionary / EnglishPractice derlemesi (MIT depo; veri CC BY-SA 4.0).'),
+                              _Bullet('Genişletilmiş kelime listesi: azer/english-turkish-dictionary-db (200.000+ İngilizce-Türkçe eşleşme).'),
                               _Bullet('IPA tamamlama: Carnegie Mellon University Pronouncing Dictionary (BSD benzeri lisans).'),
                               _Bullet('Örnek cümleler: Tatoeba Projesi (CC BY 2.0 FR) ve bu proje için yazılmış özgün cümleler.'),
                               _Bullet('Yazı tipleri: Baloo 2 ve Nunito (SIL Open Font License 1.1).'),
@@ -184,7 +185,7 @@ class AboutScreen extends StatelessWidget {
                               showLicensePage(
                                 context: context,
                                 applicationName: 'Kelime Dünyası',
-                                applicationVersion: '1.0.0',
+                                applicationVersion: '1.1.0',
                                 applicationLegalese:
                                     'Kelime Dünyası · Çocuklar için İngilizce-Türkçe sözlük',
                               );

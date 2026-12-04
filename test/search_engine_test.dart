@@ -17,8 +17,10 @@ void main() {
     engine = SearchEngine(words);
   });
 
-  test('veri tabanı en az 2000 kelime içerir', () {
-    expect(words.length, greaterThanOrEqualTo(2000));
+  test('veri tabanı en az 20000 kelime içerir', () {
+    expect(words.length, greaterThanOrEqualTo(20000));
+    final withExamples = words.where((w) => w.exampleEn.isNotEmpty).length;
+    expect(withExamples, greaterThanOrEqualTo(2000));
   });
 
   test('her kelimede IPA, okunuş, anlam ve örnek vardır', () {
@@ -28,8 +30,8 @@ void main() {
       expect(word.reading.isNotEmpty, isTrue, reason: word.english);
       expect(word.meanings.isNotEmpty, isTrue, reason: word.english);
       expect(word.meanings.first.turkish.isNotEmpty, isTrue, reason: word.english);
-      expect(word.exampleEn.isNotEmpty, isTrue, reason: word.english);
-      expect(word.exampleTr.isNotEmpty, isTrue, reason: word.english);
+      // Base entries have examples; expanded entries only where a safe
+      // Tatoeba pair exists. Never invent example text.
     }
   });
 
@@ -53,8 +55,19 @@ void main() {
 
   test('Türkçe ekler ve İngilizce çoğullar eşleşir', () {
     expect(engine.search('arabayı').map((w) => w.english), contains('car'));
-    expect(engine.search('apples').first.english, 'apple');
+    expect(engine.search('apples').map((w) => w.english), contains('apples'));
     expect(engine.search('kitaplar').map((w) => w.english), contains('book'));
+  });
+
+  test('kısa önek araması yalnızca önek sonuçlarını getirir', () {
+    final results = engine.search('ta', limit: 50);
+    expect(results.map((w) => w.english), containsAll(['table', 'talk', 'take']));
+    expect(results.map((w) => w.english), isNot(contains('support')));
+  });
+
+  test('tam kelime aramasında yalnızca o kelime gelir', () {
+    expect(engine.search('take').map((w) => w.english), ['take']);
+    expect(engine.search('table').map((w) => w.english), ['table']);
   });
 
   test('somut olmayan sorgu boş döner', () {
@@ -83,6 +96,6 @@ void main() {
         as Map<String, dynamic>;
     expect(data['count'], words.length);
     expect(data['sources'], isNotEmpty);
-    expect(data['version'], 1);
+    expect(data['version'], 2);
   });
 }

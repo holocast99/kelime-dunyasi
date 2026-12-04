@@ -291,32 +291,81 @@ def load_cmudict():
     return entries
 
 
+VOWEL_BASES = {
+    "AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY",
+    "OW", "OY", "UH", "UW",
+}
+
+ONSETS_2 = {
+    ("P", "L"), ("P", "R"), ("B", "L"), ("B", "R"), ("T", "R"), ("D", "R"),
+    ("K", "L"), ("K", "R"), ("G", "L"), ("G", "R"), ("F", "L"), ("F", "R"),
+    ("TH", "R"), ("SH", "R"), ("S", "L"), ("S", "P"), ("S", "T"), ("S", "K"),
+    ("S", "M"), ("S", "N"), ("S", "W"), ("T", "W"), ("K", "W"),
+    ("P", "Y"), ("B", "Y"), ("T", "Y"), ("D", "Y"), ("K", "Y"), ("G", "Y"),
+    ("F", "Y"), ("V", "Y"), ("M", "Y"), ("N", "Y"), ("HH", "Y"), ("L", "Y"),
+}
+ONSETS_3 = {
+    ("S", "P", "L"), ("S", "P", "R"), ("S", "T", "R"), ("S", "K", "R"),
+    ("S", "K", "W"), ("S", "P", "Y"), ("S", "T", "Y"), ("S", "K", "Y"),
+}
+
+
+def _legal_onset(seq):
+    if len(seq) == 1:
+        return seq[0] != "NG"
+    if len(seq) == 2:
+        return tuple(seq) in ONSETS_2
+    if len(seq) == 3:
+        return tuple(seq) in ONSETS_3
+    return False
+
+
 def cmu_ipa(word, cmu):
     phones = cmu.get(word.lower())
     if not phones:
         return ""
-    out = []
-    vowels = 0
+    items = []
     for p in phones:
         base = re.sub(r"\d$", "", p)
         stress = p[-1] if p and p[-1].isdigit() else ""
         sym = ARPABET_IPA.get(base)
         if sym is None:
             continue
-        if base in ("AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"):
-            vowels += 1
-            if stress == "1":
-                sym = "ˈ" + sym
-            elif stress == "2":
-                sym = "ˌ" + sym
+        if base in VOWEL_BASES:
             if base == "AH" and stress == "0":
                 sym = "ə"
-            if base == "ER" and stress == "0":
+            elif base == "ER" and stress == "0":
                 sym = "ɚ"
-        out.append(sym)
-    if vowels == 1:
-        out = [x.replace("ˈ", "").replace("ˌ", "") for x in out]
-    return "/" + "".join(out) + "/"
+        items.append([base, stress, sym])
+
+    vowel_indices = [i for i, item in enumerate(items) if item[0] in VOWEL_BASES]
+    if not vowel_indices:
+        return ""
+    for idx in vowel_indices:
+        stress = items[idx][1]
+        if stress not in ("1", "2"):
+            continue
+        prev_vowel = -1
+        for j in range(idx - 1, -1, -1):
+            if items[j][0] in VOWEL_BASES:
+                prev_vowel = j
+                break
+        cluster = [items[k][0] for k in range(prev_vowel + 1, idx)]
+        onset_len = 0
+        for length in range(len(cluster), 0, -1):
+            if _legal_onset(cluster[-length:]):
+                onset_len = length
+                break
+        if onset_len == 0 and cluster:
+            onset_len = 1
+        insert_at = idx - onset_len
+        mark = "ˈ" if stress == "1" else "ˌ"
+        items[insert_at][2] = mark + items[insert_at][2]
+
+    if len(vowel_indices) == 1:
+        for item in items:
+            item[2] = item[2].replace("ˈ", "").replace("ˌ", "")
+    return "/" + "".join(item[2] for item in items) + "/"
 
 
 def ipa_to_reading(ipa):

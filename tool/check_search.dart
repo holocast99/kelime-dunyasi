@@ -16,7 +16,7 @@ void main() {
   for (final q0 in ['apple', 'shop']) {
     print('variants $q0: ${TurkishText.queryVariants(q0)}');
   }
-  for (final q in ['apple', 'apples', 'elma', 'epıl', 'kompitir', 'araba', 'arabayı', 'up', 'shop', 'car', 'a']) {
+  for (final q in ['apple', 'apples', 'elma', 'epıl', 'kompitir', 'araba', 'arabayı', 'up', 'shop', 'car', 'a', 'ta', 'take', 'talk', 'table', 'support', 'tabel']) {
     final results = engine.search(q, limit: 50);
     print('$q -> ${results.length}: ${results.take(8).map((w) => w.english).join(', ')}');
   }

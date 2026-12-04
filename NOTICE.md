@@ -24,6 +24,18 @@ bu atıflar gösterilir.
 - Bu projede veri; çocuk dostu filtreleme, okunuş üretimi, anlam ayrıştırma ve
   örnek cümle eşleştirmesiyle yeniden işlenmiştir.
 
+### azer/english-turkish-dictionary-db
+
+- Kullanım: Genişletilmiş İngilizce–Türkçe kelime listesi (kullanıcı isteğiyle).
+- Kaynak: https://github.com/azer/english-turkish-dictionary-db
+  (200.307 İngilizce kelime / 535.911 Türkçe karşılık; 1.460.672 eşleşme).
+- Depoda bir lisans dosyası bulunmamaktadır. Bu nedenle ticari dağıtımdan
+  önce kaynak sahibinden/lisans bilgisinden doğrulama yapılmalıdır.
+- Bu projede yalnızca yaygın/Common Usage ve genel İngilizce kelimeler
+  filtrelenerek, çocuk dostu olmayan içerik ayıklanarak kullanılmıştır.
+  IPA CMUdict’ten, Türkçe okunuşlar bu projeden gelir; örnek cümleler
+  Tatoeba’dan güvenli eşleşme bulunduğunda eklenir.
+
 ### Carnegie Mellon University Pronouncing Dictionary (CMUdict)
 
 - Kullanım: Eksik IPA kayıtlarının tamamlanması.
@@ -32,13 +44,15 @@ bu atıflar gösterilir.
 
 ### Tatoeba Projesi
 
-- Kullanım: 1.863 kelime için İngilizce örnek cümle ve Türkçe çevirisi.
+- Kullanım: 12.335 kelime için İngilizce örnek cümle ve Türkçe çevirisi.
 - Lisans: Creative Commons Attribution 2.0 France (CC BY 2.0 FR).
 - Kaynak: https://tatoeba.org/ ve OPUS Tatoeba en-tr derlemesi
   (https://opus.nlpl.eu/).
 - Atıf: Örnek cümleler Tatoeba Projesi’ne aittir. Uygulama içinde kelime
   kartlarında “Tatoeba” etiketi ve Hakkında ekranında atıf bulunur.
 - 284 örnek cümle bu proje için özgün olarak yazılmıştır.
+- 7.931 genişletilmiş kelimede güvenli örnek bulunmadığı için örnek
+  gösterilmemektedir; uydurma örnek üretilmemiştir.
 
 ### Türkçe okunuşlar
 

@@ -10,7 +10,7 @@ Komut:
 flutter test
 ```
 
-Sonuç: **19/19 test geçti.**
+Sonuç: **21/21 test geçti.**
 
 | Test dosyası | Kapsam | Sonuç |
 |---|---|---|
@@ -44,18 +44,22 @@ seviyesinde öneriler).
 
 ## 2. Veri doğrulaması
 
-- Kelime sayısı: **2.147**
-- Anlam sayısı: **4.629**
+- Kelime sayısı: **20.550**
+- Anlam sayısı: **67.770**
 - Özgün örnek cümle: 284
-- Tatoeba örnek cümlesi: 1.863
+- Tatoeba örnek cümlesi: 12.335
 - Geçersiz Türkçe okunuş: **0**
 - Geçersiz IPA biçimi: **0**
-- Her kelimede en az bir Türkçe anlam ve örnek cümle var.
+- Her kelimede en az bir Türkçe anlam, IPA ve okunuş var.
 - Ayrıntılı rapor: `docs/VERI_RAPORU.md`
 
 ## 3. Android emülatör testleri
 
 Cihaz: Android 36 (Google APIs) tablet emülatörü
+
+- 2.147 kelimelik eski veritabanından 20.550 kelimelik yeni veritabanına yükseltme; favori ve geçmiş koruma testi.
+- “ta” önek araması: TAKE, TABLE, TAX, TALK; SUPPORT sonucu yok.
+- “take” tam kelime araması: yalnızca TAKE.
 
 - Fiziksel çözünürlük: 2560×1600, 320 dpi (1280×800 mantıksal)
 - Yatay test: 2560×1600
@@ -92,7 +96,7 @@ Cihaz: Android 36 (Google APIs) tablet emülatörü
 - Emülatörde gerçek mikrofon sesi beslenemediği için “konuşulan kelimenin
   doğru metne çevrilmesi” uçtan uca fiziksel sesle test edilemedi. Konuşma
   tanıma servisi başlatma/izin/hata yolları test edildi.
-- Örnek cümlelerin 1.863 tanesi Tatoeba’dan alınmıştır; bazı cümlelerin
+- Örnek cümlelerin 12.335 tanesi Tatoeba’dan alınmıştır; bazı cümlelerin
   Türkçe çevirileri topluluk katkısı olduğu için cihaz üzerinde son bir dil
   kontrolü yapılması önerilir.
 - APK debug anahtarıyla imzalanmış release derlemesidir.

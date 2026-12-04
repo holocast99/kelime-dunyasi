@@ -1,9 +1,8 @@
 import '../../core/utils/turkish_text.dart';
 import '../models/word.dart';
 
-/// A tiny, deterministic in-memory search index. 2.000+ words are trivial to
-/// scan, and this gives us instant live results without touching SQLite on
-/// every key press.
+/// A deterministic in-memory search index. The dictionary is scanned on each
+/// keystroke, which is fine for 20k entries and avoids SQLite round-trips.
 class SearchEngine {
   SearchEngine(List<Word> words)
       : _entries = words.map(_IndexedWord.new).toList(growable: false);
@@ -16,29 +15,68 @@ class SearchEngine {
     final englishVariants = _englishVariants(query);
     final turkishVariants = TurkishText.queryVariants(query);
 
-    final scored = <_ScoredWord>[];
+    final direct = <_ScoredWord>[];
     for (final entry in _entries) {
-      final score = entry.score(englishVariants, turkishVariants, query);
-      if (score > 0) {
-        scored.add(_ScoredWord(entry.word, score));
-      }
+      final score = entry.directScore(englishVariants, turkishVariants, query);
+      if (score > 0) direct.add(_ScoredWord(entry, score));
     }
-    scored.sort((a, b) {
-      final byScore = b.score.compareTo(a.score);
-      if (byScore != 0) return byScore;
-      final byRank = a.word.rank.compareTo(b.word.rank);
-      if (byRank != 0) return byRank;
-      return a.word.english.compareTo(b.word.english);
-    });
 
-    // Once a word is an exact hit, unrelated fuzzy neighbours only add noise.
-    // For one/two-letter input we keep prefixes so children can browse.
-    if (query.length >= 3 && scored.isNotEmpty && scored.first.score >= 1100) {
-      final best = scored.first.score;
-      final floor = best >= 1150 ? best - 50 : best - 120;
-      scored.removeWhere((entry) => entry.score < floor);
+    if (direct.isNotEmpty) {
+      direct.sort(_compare);
+
+      // For complete words, exactly what the child typed wins. "take" shows
+      // take, not every prefix/fuzzy neighbour. For two letters we keep
+      // prefixes so "ta" can show table, take, talk...
+      if (query.length >= 3) {
+        final literal = direct
+            .where((item) => item.entry.english == query)
+            .toList(growable: false);
+        if (literal.isNotEmpty) return _asWords(literal, limit);
+
+        final exactEnglish = direct
+            .where((item) => item.entry.matchesEnglishExact(englishVariants))
+            .toList(growable: false);
+        if (exactEnglish.isNotEmpty) return _asWords(exactEnglish, limit);
+
+        final exactOther = direct
+            .where((item) => item.entry.matchesOtherExact(turkishVariants, query))
+            .toList(growable: false);
+        if (exactOther.isNotEmpty) return _asWords(exactOther, limit);
+      }
+
+      // If a prefix match exists, do not mix in "contains" matches. That was
+      // why unrelated words such as support could appear for "ta".
+      if (direct.any((item) => item.score >= 990)) {
+        direct.removeWhere((item) => item.score < 990);
+      }
+      return _asWords(direct, limit);
     }
-    return scored.take(limit).map((e) => e.word).toList(growable: false);
+
+    // Only when there is no spelling/meaning/reading hit do we use fuzzy and
+    // phonetic matching: "kompitir" -> computer, "tabel" -> table.
+    if (query.length < 3) return const [];
+    final fallback = <_ScoredWord>[];
+    for (final entry in _entries) {
+      final score = entry.fallbackScore(query);
+      if (score > 0) fallback.add(_ScoredWord(entry, score));
+    }
+    if (fallback.isEmpty) return const [];
+    fallback.sort(_compare);
+    final best = fallback.first.score;
+    final floor = best - (best >= 1100 ? 100 : 120);
+    fallback.removeWhere((item) => item.score < floor);
+    return _asWords(fallback, limit);
+  }
+
+  List<Word> _asWords(List<_ScoredWord> items, int limit) =>
+      items.take(limit).map((item) => item.entry.word).toList(growable: false);
+
+  int _compare(_ScoredWord a, _ScoredWord b) {
+    final byScore = b.score.compareTo(a.score);
+    if (byScore != 0) return byScore;
+    final byRank = a.entry.word.rank.compareTo(b.entry.word.rank);
+    if (byRank != 0) return byRank;
+    return a.entry.word.english.compareTo(b.entry.word.english);
   }
 
   /// Exposed for tests and for the "did you mean" experience.
@@ -62,8 +100,8 @@ class SearchEngine {
 }
 
 class _ScoredWord {
-  const _ScoredWord(this.word, this.score);
-  final Word word;
+  const _ScoredWord(this.entry, this.score);
+  final _IndexedWord entry;
   final int score;
 }
 
@@ -90,9 +128,12 @@ class _IndexedWord {
   final String phoneticReading;
   final String phoneticEnglish;
 
-  int score(List<String> englishVariants, List<String> turkishVariants, String query) {
+  int directScore(
+    List<String> englishVariants,
+    List<String> turkishVariants,
+    String query,
+  ) {
     var best = 0;
-
     for (final q in englishVariants) {
       final value = _field(english, q, 1200, 1060, 830);
       if (value > best) best = value;
@@ -109,7 +150,22 @@ class _IndexedWord {
       final value = _field(alt, query, 1100, 990, 760);
       if (value > best) best = value;
     }
+    return best;
+  }
 
+  bool matchesEnglishExact(List<String> englishVariants) =>
+      englishVariants.any((q) => english == q);
+
+  bool matchesOtherExact(List<String> turkishVariants, String query) {
+    for (final tr in turkish) {
+      if (turkishVariants.contains(tr)) return true;
+    }
+    if (reading == query) return true;
+    return alternatives.any((alt) => alt == query);
+  }
+
+  int fallbackScore(String query) {
+    var best = 0;
     if (query.length >= 2) {
       final phonetic = _phoneticScore(query);
       if (phonetic > best) best = phonetic;

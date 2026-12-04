@@ -12,9 +12,13 @@
 Hazır APK:
 
 ```
-dist/KelimeDunyasi-1.0.0.apk
-SHA256: D0DFAC9A474B243611B3AC7311189BEEFB31B0019C5C5224E4AAACA53277A164
+dist/KelimeDunyasi-1.1.0.apk
+SHA256: 2A14EB140F461B9819E8CA36BE65523002EDE49406692D1DC5D4E60B5224571D
 ```
+
+- GitHub deposu: https://github.com/holocast99/kelime-dunyasi
+- Sürüm sayfası: https://github.com/holocast99/kelime-dunyasi/releases/tag/v1.1.0
+- Doğrudan APK: https://github.com/holocast99/kelime-dunyasi/releases/download/v1.1.0/KelimeDunyasi-1.1.0.apk
 
 > APK, son release derlemesinden sonra değişirse `dist/SHA256.txt` dosyasını
 > yeniden üretin.
@@ -22,7 +26,7 @@ SHA256: D0DFAC9A474B243611B3AC7311189BEEFB31B0019C5C5224E4AAACA53277A164
 Kurulum (USB hata ayıklama açık bir Android tablet):
 
 ```bash
-adb install -r dist/KelimeDunyasi-1.0.0.apk
+adb install -r dist/KelimeDunyasi-1.1.0.apk
 ```
 
 APK doğrudan dosya yöneticisiyle de kurulabilir. İlk açılışta sözlük veritabanı cihazın uygulama alanına kopyalanır. Mikrofon izni yalnızca ilk sesli aramada istenir.
@@ -43,9 +47,11 @@ APK doğrudan dosya yöneticisiyle de kurulabilir. İlk açılışta sözlük ve
 
 ### Sözlük
 
-- **2.147 kelime**, **4.629 Türkçe anlam**.
+- **20.550 kelime**, **67.770 Türkçe anlam**.
 - İngilizce → Türkçe ve Türkçe → İngilizce çift yönlü arama.
-- Her kelimede:
+- Çekirdek 2.147 kelimede tüm alanlar tamdır. Genişletilmiş 18.403 kelimede Türkçe karşılık, IPA ve okunuş bulunur; güvenli Tatoeba eşleşmesi bulunan 10.472 kelimede örnek cümle gösterilir. Örneği olmayan kelimelerde örnek kartı gizlenir; uydurma cümle üretilmez.
+
+Her kelimede:
   - İngilizce yazım ve kelime türü (noun/verb/adjective/…)
   - Türkçe anlam(lar)
   - IPA fonetik gösterimi
@@ -104,7 +110,7 @@ lib/
     startup/                    Animasyonlu açılış ekranı
   state/                        SettingsController, DictionaryController
 assets/
-  db/dictionary.db              Hazır SQLite sözlük (2.147 kelime)
+  db/dictionary.db              Hazır SQLite sözlük (20.550 kelime)
   data/dictionary.json          Veri kaynağı/denetim kopyası
   fonts/                        Baloo 2 + Nunito (SIL OFL 1.1)
   licenses/                     Font lisansları
@@ -148,8 +154,11 @@ flutter build apk --release
 
 Ayrıntılı metin: [`NOTICE.md`](NOTICE.md)
 
+Genişletme kaynağı kullanıcı isteğiyle `azer/english-turkish-dictionary-db` deposundan alınmıştır; depoda açık bir lisans dosyası bulunmamaktadır. Ticari dağıtımdan önce bu kaynağın lisansını doğrulayın.
+
 - Kelime seçimi: New General Service List 1.2 (CC BY-SA 4.0)
 - Türkçe karşılıklar ve IPA: English Wiktionary / `recepyagmur/EnglishPractice` derlemesi (depo MIT; veri CC BY-SA 4.0)
+- Genişletilmiş kelime listesi: `azer/english-turkish-dictionary-db` (kullanıcı isteğiyle; depoda açık lisans yok, ticari dağıtım öncesi doğrulanmalı)
 - IPA tamamlama: Carnegie Mellon University Pronouncing Dictionary (BSD benzeri)
 - Örnek cümleler: Tatoeba Projesi (CC BY 2.0 FR) + bu proje için yazılmış özgün cümleler
 - Yazı tipleri: Baloo 2 ve Nunito (SIL OFL 1.1)
@@ -158,12 +167,13 @@ Sözlük verisi CC BY-SA 4.0 kapsamındadır; kaynak kodu MIT lisanslıdır. Ayr
 
 ## Testler
 
-- `flutter test`: **19/19 geçti**
+- `flutter test`: **21/21 geçti**
 - Ayrıntılı otomatik + manuel test raporu: [`TEST_RAPORU.md`](TEST_RAPORU.md)
 - Veri kalite raporu: [`docs/VERI_RAPORU.md`](docs/VERI_RAPORU.md)
 
 ## Bilinen sınırlamalar
 
+- Genişletilmiş sözlükte 7.931 kelimenin güvenli örnek cümlesi henüz yoktur; bu kelimelerde örnek cümle kartı gösterilmez.
 - Fiziksel Android tablette değil, Android 36 tablet emülatöründe test edildi (2560×1600, 320 dpi; yatay ve dikey).
 - TTS sesleri cihazdaki yüklü ses paketlerine bağlıdır. Ses paketi yoksa uygulama bilgi mesajı gösterir.
 - Konuşma tanıma, cihazın servisine göre çevrimdışı veya internetli çalışabilir. Uygulamada `INTERNET` izni yoktur; tanıma sistem servisinin kendi davranışı geçerlidir.

@@ -115,20 +115,23 @@ class _WordDetailScreenState extends State<WordDetailScreen> {
         slow: true,
       ),
     );
-    final example = _ExampleCard(
-      word: word,
-      speakingKey: tts.speakingKey,
-      onEnglish: () => _speak(
-        text: word.exampleEn,
-        language: settings.accent.ttsLanguage,
-        key: 'example-en',
-      ),
-      onTurkish: () => _speak(
-        text: word.exampleTr,
-        language: 'tr-TR',
-        key: 'example-tr',
-      ),
-    );
+    final hasExample = word.exampleEn.trim().isNotEmpty && word.exampleTr.trim().isNotEmpty;
+    final example = hasExample
+        ? _ExampleCard(
+            word: word,
+            speakingKey: tts.speakingKey,
+            onEnglish: () => _speak(
+              text: word.exampleEn,
+              language: settings.accent.ttsLanguage,
+              key: 'example-en',
+            ),
+            onTurkish: () => _speak(
+              text: word.exampleTr,
+              language: 'tr-TR',
+              key: 'example-tr',
+            ),
+          )
+        : null;
 
     return Scaffold(
       body: DecoratedBox(
@@ -174,8 +177,10 @@ class _WordDetailScreenState extends State<WordDetailScreen> {
                                   child: Column(
                                     children: [
                                       audio,
-                                      const SizedBox(height: 18),
-                                      example,
+                                      if (example != null) ...[
+                                        const SizedBox(height: 18),
+                                        example,
+                                      ],
                                     ],
                                   ),
                                 ),
@@ -190,8 +195,10 @@ class _WordDetailScreenState extends State<WordDetailScreen> {
                                 reading,
                                 const SizedBox(height: 16),
                                 audio,
-                                const SizedBox(height: 16),
-                                example,
+                                if (example != null) ...[
+                                  const SizedBox(height: 16),
+                                  example,
+                                ],
                               ],
                             ),
                     ),
