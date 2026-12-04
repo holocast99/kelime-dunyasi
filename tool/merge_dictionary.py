@@ -38,6 +38,13 @@ READ_EXTRA = {
 
 # The base already has curated translations for these common words; do not
 # overwrite them with noisier dictionary rows.
+EXTRA_DROP = {
+    'gay', 'gayler', 'porno', 'pornography', 'pornographic', 'fucked', 'fuckers',
+    'masturbation', 'transsexual', 'transgender', 'homosexuality', 'homosexual',
+    'homosexuals', 'bisexual', 'bisexuals', 'lesbians', 'lesbianism', 'lolita',
+    'nelly', 'nazi', 'nazis', 'intercourse', 'sexuality', 'asexual',
+}
+
 CURATED_MEANINGS = {
     'click': ['tıklamak', 'tık sesi', 'tıklama'],
     'download': ['indirmek', 'indirme'],
@@ -68,7 +75,7 @@ def main():
     for cand in new_candidates:
         eng = cand['english']
         key = eng.lower()
-        if key in base_by:
+        if key in base_by or key in EXTRA_DROP:
             continue
         ipa = bd.cmu_ipa(eng, cmu)
         if not ipa:

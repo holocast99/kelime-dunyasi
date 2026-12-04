@@ -1,13 +1,13 @@
 # Genişletilmiş Sözlük Veri Raporu
 
 - Tarih: 2026-12-04
-- Toplam kelime: **20550**
-- Anlam: **67770**
-- Örnek cümle: **12619**
-- Örneksiz genişletme kelimesi: **7931**
+- Toplam kelime: **20526**
+- Anlam: **67690**
+- Örnek cümle: **12608**
+- Örneksiz genişletme kelimesi: **7918**
 - IPA üretilemeyen aday: **1**
 - Çekirdek özgün/curated kelime: 2147
-- azer veri kaynağından eklenen: 18403
+- azer veri kaynağından eklenen: 18379
 
 ## Kaynaklar
 

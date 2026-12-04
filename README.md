@@ -13,7 +13,7 @@ Hazır APK:
 
 ```
 dist/KelimeDunyasi-1.1.0.apk
-SHA256: 2A14EB140F461B9819E8CA36BE65523002EDE49406692D1DC5D4E60B5224571D
+SHA256: E28CEF82248C3961A64F965EA14823390B66EE63C4FD369F8CF07036C0B96580
 ```
 
 - GitHub deposu: https://github.com/holocast99/kelime-dunyasi
@@ -47,9 +47,9 @@ APK doğrudan dosya yöneticisiyle de kurulabilir. İlk açılışta sözlük ve
 
 ### Sözlük
 
-- **20.550 kelime**, **67.770 Türkçe anlam**.
+- **20.526 kelime**, **67.690 Türkçe anlam**.
 - İngilizce → Türkçe ve Türkçe → İngilizce çift yönlü arama.
-- Çekirdek 2.147 kelimede tüm alanlar tamdır. Genişletilmiş 18.403 kelimede Türkçe karşılık, IPA ve okunuş bulunur; güvenli Tatoeba eşleşmesi bulunan 10.472 kelimede örnek cümle gösterilir. Örneği olmayan kelimelerde örnek kartı gizlenir; uydurma cümle üretilmez.
+- Çekirdek 2.147 kelimede tüm alanlar tamdır. Genişletilmiş 18.379 kelimede Türkçe karşılık, IPA ve okunuş bulunur; güvenli Tatoeba eşleşmesi bulunan 10.461 kelimede örnek cümle gösterilir. Örneği olmayan kelimelerde örnek kartı gizlenir; uydurma cümle üretilmez.
 
 Her kelimede:
   - İngilizce yazım ve kelime türü (noun/verb/adjective/…)
@@ -110,7 +110,7 @@ lib/
     startup/                    Animasyonlu açılış ekranı
   state/                        SettingsController, DictionaryController
 assets/
-  db/dictionary.db              Hazır SQLite sözlük (20.550 kelime)
+  db/dictionary.db              Hazır SQLite sözlük (20.526 kelime)
   data/dictionary.json          Veri kaynağı/denetim kopyası
   fonts/                        Baloo 2 + Nunito (SIL OFL 1.1)
   licenses/                     Font lisansları
@@ -173,7 +173,7 @@ Sözlük verisi CC BY-SA 4.0 kapsamındadır; kaynak kodu MIT lisanslıdır. Ayr
 
 ## Bilinen sınırlamalar
 
-- Genişletilmiş sözlükte 7.931 kelimenin güvenli örnek cümlesi henüz yoktur; bu kelimelerde örnek cümle kartı gösterilmez.
+- Genişletilmiş sözlükte 7.918 kelimenin güvenli örnek cümlesi henüz yoktur; bu kelimelerde örnek cümle kartı gösterilmez.
 - Fiziksel Android tablette değil, Android 36 tablet emülatöründe test edildi (2560×1600, 320 dpi; yatay ve dikey).
 - TTS sesleri cihazdaki yüklü ses paketlerine bağlıdır. Ses paketi yoksa uygulama bilgi mesajı gösterir.
 - Konuşma tanıma, cihazın servisine göre çevrimdışı veya internetli çalışabilir. Uygulamada `INTERNET` izni yoktur; tanıma sistem servisinin kendi davranışı geçerlidir.

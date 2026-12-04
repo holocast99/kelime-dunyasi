@@ -44,14 +44,14 @@ bu atıflar gösterilir.
 
 ### Tatoeba Projesi
 
-- Kullanım: 12.335 kelime için İngilizce örnek cümle ve Türkçe çevirisi.
+- Kullanım: 12.324 kelime için İngilizce örnek cümle ve Türkçe çevirisi.
 - Lisans: Creative Commons Attribution 2.0 France (CC BY 2.0 FR).
 - Kaynak: https://tatoeba.org/ ve OPUS Tatoeba en-tr derlemesi
   (https://opus.nlpl.eu/).
 - Atıf: Örnek cümleler Tatoeba Projesi’ne aittir. Uygulama içinde kelime
   kartlarında “Tatoeba” etiketi ve Hakkında ekranında atıf bulunur.
 - 284 örnek cümle bu proje için özgün olarak yazılmıştır.
-- 7.931 genişletilmiş kelimede güvenli örnek bulunmadığı için örnek
+- 7.918 genişletilmiş kelimede güvenli örnek bulunmadığı için örnek
   gösterilmemektedir; uydurma örnek üretilmemiştir.
 
 ### Türkçe okunuşlar

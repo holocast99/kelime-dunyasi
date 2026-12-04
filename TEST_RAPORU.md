@@ -38,16 +38,16 @@ seviyesinde öneriler).
 - `Votır` → WATER / su
 - `araba` → CAR / araba
 - `arabayı` → CAR / araba
-- `apples` → APPLE
+- `apples` → APPLES (tam kayıt; yoksa APPLE kökü)
 - `kitaplar` → BOOK
 - Geçersiz `zzzzzzzz` → sonuç yok
 
 ## 2. Veri doğrulaması
 
-- Kelime sayısı: **20.550**
-- Anlam sayısı: **67.770**
+- Kelime sayısı: **20.526**
+- Anlam sayısı: **67.690**
 - Özgün örnek cümle: 284
-- Tatoeba örnek cümlesi: 12.335
+- Tatoeba örnek cümlesi: 12.324
 - Geçersiz Türkçe okunuş: **0**
 - Geçersiz IPA biçimi: **0**
 - Her kelimede en az bir Türkçe anlam, IPA ve okunuş var.
@@ -57,7 +57,7 @@ seviyesinde öneriler).
 
 Cihaz: Android 36 (Google APIs) tablet emülatörü
 
-- 2.147 kelimelik eski veritabanından 20.550 kelimelik yeni veritabanına yükseltme; favori ve geçmiş koruma testi.
+- 2.147 kelimelik eski veritabanından 20.526 kelimelik yeni veritabanına yükseltme; favori ve geçmiş koruma testi.
 - “ta” önek araması: TAKE, TABLE, TAX, TALK; SUPPORT sonucu yok.
 - “take” tam kelime araması: yalnızca TAKE.
 
@@ -96,7 +96,7 @@ Cihaz: Android 36 (Google APIs) tablet emülatörü
 - Emülatörde gerçek mikrofon sesi beslenemediği için “konuşulan kelimenin
   doğru metne çevrilmesi” uçtan uca fiziksel sesle test edilemedi. Konuşma
   tanıma servisi başlatma/izin/hata yolları test edildi.
-- Örnek cümlelerin 12.335 tanesi Tatoeba’dan alınmıştır; bazı cümlelerin
+- Örnek cümlelerin 12.324 tanesi Tatoeba’dan alınmıştır; bazı cümlelerin
   Türkçe çevirileri topluluk katkısı olduğu için cihaz üzerinde son bir dil
   kontrolü yapılması önerilir.
 - APK debug anahtarıyla imzalanmış release derlemesidir.
